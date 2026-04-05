@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 8: Complex Analysis - Threat Intel & Multi-Source Correlation</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+      touch-action: none;
+    }
+    #mindmap {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      cursor: grab;
+    }
+    #mindmap:active {
+      cursor: grabbing;
+    }
+    #controls {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: sans-serif;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <svg id="mindmap"></svg>
+  <div id="controls">Scroll to zoom • Drag to pan • Click nodes to expand</div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/markmap-view@0.15.4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/markmap-lib@0.15.4"></script>
+  <script>
+    const md = `# Complex Analysis
+
+## Two Problems
+### Threat Intel Reports
+- Unstructured blog posts
+- Need TTPs extracted
+- Map to ATT&CK
+- Create simulation plans
+### Multi-Source Correlation
+- Windows + Cloud logs
+- Different formats
+- Build unified timeline
+
+## /ingest-ti Command
+### Input
+- Threat intel URL
+- defuddle-cli extracts content
+### Output
+- Threat overview
+- TTPs mapped to ATT&CK
+- IOCs extracted
+- Simulation plan
+### Use Opus
+- Complex reports
+- Subtle TTPs
+
+## Plan Mode
+### Enter: Shift+Tab x2
+- Read-only exploration
+- No changes made
+### Use for
+- Investigation scoping
+- What logs do we have?
+- Correlation fields?
+### Exit: Shift+Tab
+- Then execute plan
+
+## Subagents
+### Purpose
+- Parallel analysis
+- Separate context
+- Focused task
+### Endpoint Analyst
+- Windows Security
+- Sysmon events
+- Process chains
+### Cloud Analyst
+- Azure AD sign-ins
+- Audit logs
+- Token replay
+### Correlation
+- Combine findings
+- Build timeline
+- Map attack chain
+
+## Multi-Model Verification
+### Why
+- Different blind spots
+- Reduce hallucinations
+- Cost optimization
+### Architecture
+- LiteLLM proxy
+- Ollama local models
+- llama3.1, qwen2.5
+### Workflow
+- Primary with Claude
+- Verify with local model
+
+## Context Management
+### /context
+- Monitor usage
+- Check regularly
+### /compact
+- Preserve key findings
+- IOCs, timeline
+- Techniques confirmed
+### Checkpoints
+- Save analysis state
+- Resume later
+
+## Investigation Workflow
+### 1. Scope (Plan Mode)
+- What logs available?
+- Correlation fields?
+### 2. Parallel Analysis
+- Spawn subagents
+- Each source type
+### 3. Switch to Opus
+- Complex correlation
+### 4. Document
+- /compact or checkpoint
+- Preserve findings`;
+
+    const { Transformer } = window.markmap;
+    const transformer = new Transformer();
+    const { root } = transformer.transform(md);
+    
+    const svg = document.getElementById('mindmap');
+    const { Markmap } = window.markmap;
+    
+    const mm = Markmap.create(svg, {
+      autoFit: true,
+      duration: 400,
+      maxWidth: 250,
+      zoom: true,
+      pan: true,
+      initialExpandLevel: 2,
+      scrollForPan: false
+    }, root);
+
+    window.addEventListener('resize', () => mm.fit());
+    
+    setTimeout(() => {
+      document.getElementById('controls').style.display = 'none';
+    }, 5000);
+  </script>
+</body>
+</html>
